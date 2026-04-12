@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+.env
+.flaskenv
+*.egg-info/
+dist/
+build/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.sql.gz
+backups/
+
+# Logs
+logs/
+*.log
+
+# Uploads
+uploads/
+profile_pics/
+journal_attachments/
+reports/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+*.pyc
+.coverage.*
+.coverage
+coverage.xml
+htmlcov/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Flask
+instance/
+.webassets-cache
+
+# Docker
+*.pid
+
+# Secrets
+*.key
+*.pem
+*.crt
+.env.production
+.env.local
+
+# Reports
+reports/*.json
+reports/*.html
+reports/*.pdf
+
+# Data
+test_data/
+data/

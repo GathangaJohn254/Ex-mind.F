@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Daily Check-in Reminder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .content {
+            padding: 30px;
+        }
+        .button {
+            display: inline-block;
+            background: #9b59b6;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .tip {
+            background: #f3e5f5;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .footer {
+            background: #f4f4f4;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        .streak {
+            text-align: center;
+            font-size: 24px;
+            color: #9b59b6;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Time for Your Daily Check-in</h1>
+            <p>Take a moment for yourself</p>
+        </div>
+        <div class="content">
+            <p>Hello {{ name }},</p>
+            
+            <p>Taking just a few minutes each day to check in with yourself can make a big difference in your mental wellness journey.</p>
+            
+            <div class="streak">
+                {% if streak > 0 %}
+                🔥 {{ streak }} Day Streak! 🔥
+                {% else %}
+                Start your streak today!
+                {% endif %}
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="{{ checkin_url }}" class="button">Start Your Check-in</a>
+            </div>
+            
+            <div class="tip">
+                <strong>✨ Today's Wellness Tip:</strong><br>
+                {{ tip_of_the_day }}
+            </div>
+            
+            <p>Your daily check-in helps you:</p>
+            <ul>
+                <li>📊 Track your mood patterns over time</li>
+                <li>🎯 Identify what affects your wellbeing</li>
+                <li>🌟 Celebrate your progress</li>
+                <li>🛡️ Detect early warning signs</li>
+            </ul>
+            
+            <p>Remember, every check-in is a step toward better mental health. We're here with you every step of the way.</p>
+            
+            <p>Take care,<br>The Ex-Mind Team</p>
+        </div>
+        <div class="footer">
+            <p>Ex-Mind - AI-Powered Mental Wellness Platform<br>
+            You're receiving this because you opted in for daily reminders.<br>
+            <a href="{{ unsubscribe_url }}">Unsubscribe</a> from daily reminders.</p>
+        </div>
+    </div>
+</body>
+</html>

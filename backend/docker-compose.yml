@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_DB: exmind
+      POSTGRES_USER: exmind_user
+      POSTGRES_PASSWORD: exmind_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U exmind_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: .
+    environment:
+      FLASK_ENV: development
+      DATABASE_URL: postgresql://exmind_user:exmind_password@postgres:5432/exmind
+      REDIS_URL: redis://redis:6379/0
+      MPESA_ENVIRONMENT: sandbox
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./:/app
+      - ./logs:/app/logs
+      - ./uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: python run.py
+
+  celery_worker:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://exmind_user:exmind_password@postgres:5432/exmind
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./:/app
+      - ./logs:/app/logs
+    depends_on:
+      - backend
+      - redis
+      - postgres
+    command: celery -A app.tasks worker --loglevel=info
+
+  celery_beat:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://exmind_user:exmind_password@postgres:5432/exmind
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./:/app
+    depends_on:
+      - backend
+      - redis
+      - postgres
+    command: celery -A app.tasks beat --loglevel=info
+
+volumes:
+  postgres_data:
+  redis_data:

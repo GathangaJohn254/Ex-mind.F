@@ -1,0 +1,10 @@
+# Alembic Migrations for Ex-Mind
+
+This directory contains database migrations for the Ex-Mind application.
+
+## Creating a new migration
+
+To create a new migration after making changes to models:
+
+```bash
+flask db migrate -m "Description of changes"

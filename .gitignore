@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+.env
+.flaskenv
+*.egg-info/
+dist/
+build/
+.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.sql.gz
+backups/
+
+# Logs
+logs/
+*.log
+
+# Uploads
+uploads/
+profile_pics/
+journal_attachments/
+reports/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+*.pyc
+.coverage.*
+coverage.xml
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Docker
+*.pid
+
+# Secrets
+.env.production
+.env.local
+*.key
+*.pem
+*.crt
+
+# Reports
+reports/*.json
+reports/*.html
+reports/*.pdf
+
+# Data
+test_data/
+data/

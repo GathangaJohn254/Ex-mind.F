@@ -1,0 +1,38 @@
+{
+    "model_name": "crisis_detector_v1",
+    "version": "1.0.0",
+    "created": "2024-01-01",
+    "description": "Crisis detection model using TF-IDF and Random Forest",
+    "features": {
+        "tfidf_max_features": 5000,
+       {
+    "model_name": "crisis_detector_v1",
+    "version": "1.0.0",
+    "created": "2024-01-01",
+    "description": "Crisis detection model using TF-IDF and Random Forest",
+    "features": {
+        "tfidf_max_features": 5000,
+        "ngram_range": [1, 3],
+        "min_df": 2,
+        "max_df": 0.95
+    },
+    "classifier": {
+        "type": "RandomForestClassifier",
+        "n_estimators": 200,
+        "max_depth": 20,
+        "min_samples_split": 5,
+        "random_state": 42
+    },
+    "risk_thresholds": {
+        "low": 0.3,
+        "medium": 0.5,
+        "high": 0.7,
+        "critical": 0.85
+    },
+    "crisis_keywords": [
+        "suicide", "kill myself", "end my life", "want to die",
+        "no reason to live", "better off dead", "hurt myself",
+        "self harm", "can't go on", "give up", "hopeless",
+        "worthless", "no one cares", "want to sleep forever"
+    ]
+}
